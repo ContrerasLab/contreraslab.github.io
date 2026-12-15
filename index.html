@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contreras Lab · Plant immune receptors · ZMBP Tübingen</title>
+<meta name="description" content="The Contreras Lab at the ZMBP, University of Tübingen, studies how plant NLR immune receptors detect pathogens, assemble into resistosomes and evolved into immune networks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%232E7A4E'%3E%3Ccircle cx='0' cy='-6' r='2.6'/%3E%3Ccircle cx='5.2' cy='-3' r='2.6'/%3E%3Ccircle cx='5.2' cy='3' r='2.6'/%3E%3Ccircle cx='0' cy='6' r='2.6'/%3E%3Ccircle cx='-5.2' cy='3' r='2.6'/%3E%3Ccircle cx='-5.2' cy='-3' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F2F4EF;
+    --paper-2: #E6EBE3;
+    --ink: #14302A;
+    --muted: #4D615A;
+    --line: #C9D3CB;
+    --cc: #3D6FA8;
+    --nb: #2E7A4E;
+    --lrr: #D39B2A;
+    --effector: #B8336A;
+    --link: #1F5E3B;
+
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, serif;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3125rem;
+    --step-2: 1.75rem;
+    --step-3: 2.5rem;
+    --step-4: clamp(2.6rem, 5.4vw, 4.4rem);
+
+    --wrap: 72rem;
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--cc); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: var(--step-3); font-stretch: 85%; }
+  h3 { font-size: var(--step-1); font-weight: 650; }
+  p { margin: 0 0 1em; }
+
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; }
+
+  /* ---------- Header ---------- */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.25rem; flex-wrap: wrap; }
+  .wordmark { display: flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 750; font-size: 1.2rem; color: var(--ink); text-decoration: none; font-stretch: 85%; }
+  .wordmark svg { width: 1.6rem; height: 1.6rem; }
+  .site-nav ul { list-style: none; display: flex; gap: clamp(.9rem, 2.4vw, 2rem); margin: 0; padding: 0; flex-wrap: wrap; }
+  .site-nav a { font-family: var(--display); font-size: .98rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
+  .site-nav a:hover { border-bottom-color: var(--nb); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 { font-size: var(--step-4); font-weight: 800; font-stretch: 78%; line-height: 1; letter-spacing: -0.02em; margin-bottom: 1.5rem; max-width: 12ch; }
+  .lede { font-size: var(--step-1); line-height: 1.5; max-width: 34rem; color: var(--ink); }
+  .where { color: var(--muted); max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn { font-family: var(--display); font-weight: 600; font-size: 1rem; display: inline-block; padding: .8rem 1.3rem; border-radius: 999px; text-decoration: none; border: 2px solid var(--ink); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--nb); border-color: var(--nb); }
+  .btn-ghost { color: var(--ink); }
+  .btn-ghost:hover { background: var(--paper-2); }
+
+  .figure { margin: 0; }
+  .ring { width: 100%; max-width: 30rem; display: block; margin: 0 auto; overflow: visible; }
+  .ring .sub { transform-box: view-box; transform-origin: 0 0; transform: rotate(calc(var(--i) * 60deg)); }
+  .ring .pore { fill: var(--paper); }
+  .ring .wedge { fill: #E2E9E0; stroke: var(--paper); stroke-width: 3; }
+  .ring .cc { fill: var(--cc); }
+  .ring .nb { fill: var(--nb); }
+  .ring .lrr { fill: none; stroke: var(--lrr); stroke-width: 30; stroke-linecap: round; }
+  .ring .effector { fill: var(--effector); transform-box: view-box; transform-origin: 0 0; }
+  .ring .halo { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+
+  .ring.play .sub { animation: assemble 1.5s cubic-bezier(.2,.75,.2,1) both; animation-delay: calc(var(--i) * 90ms + 500ms); }
+  .ring.play .effector { animation: dock 2.4s ease-in-out both; }
+  .ring.play .halo { animation: fadein 1s ease 1.6s both; }
+  @keyframes assemble {
+    from { transform: rotate(calc(var(--i) * 60deg + 70deg)) translate(0, -70px) scale(.8); opacity: 0; }
+    to   { transform: rotate(calc(var(--i) * 60deg)); opacity: 1; }
+  }
+  @keyframes dock {
+    0%   { transform: translate(60px, -60px); opacity: 0; }
+    25%  { transform: translate(0, 0); opacity: 1; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ring.play .sub, .ring.play .effector, .ring.play .halo { animation: none; }
+  }
+
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.1rem; margin-top: 1.25rem; font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
+  .key { display: inline-flex; align-items: center; gap: .4rem; }
+  .key i { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
+  .caption-text { flex-basis: 100%; text-align: center; font-family: var(--body); font-style: italic; font-size: .95rem; }
+  .replay { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; cursor: pointer; }
+  .replay:hover { border-color: var(--ink); }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); align-items: end; }
+  .section-head p { margin: 0; color: var(--muted); max-width: 38rem; }
+
+  /* Research */
+  .questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .q { padding: 2rem 2rem 2rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 3.25rem 1fr; gap: 1.25rem; align-items: start; }
+  .q:nth-child(2n) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--line); }
+  .q svg { width: 3.25rem; height: 3.25rem; }
+  .q h3 { margin-bottom: .5rem; }
+  .q p { margin: 0; color: var(--muted); }
+
+  .methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .methods h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: .35rem; display: flex; align-items: center; gap: .5rem; }
+  .methods h3 i { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; }
+  .methods p { margin: 0; font-size: .98rem; color: var(--muted); }
+
+  /* People */
+  .pi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; padding-bottom: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+  .monogram { width: clamp(6rem, 12vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 750; font-size: clamp(2rem, 4vw, 2.8rem); font-stretch: 80%; }
+  .pi h3 { font-size: var(--step-2); font-stretch: 85%; }
+  .role { font-family: var(--display); color: var(--muted); margin: .3rem 0 .9rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .98rem; }
+
+  .people-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
+  .people-grid h3 { margin-bottom: 1rem; }
+  .roster { list-style: none; margin: 0; padding: 0; }
+  .roster li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .roster li:last-child { border-bottom: 1px solid var(--line); }
+  .roster .name { font-family: var(--display); font-weight: 600; }
+  .roster .what { color: var(--muted); font-size: .98rem; }
+  .empty { border: 1px dashed var(--line); border-radius: 10px; padding: 1.5rem; color: var(--muted); }
+  .empty p { margin: 0; }
+
+  /* Publications */
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filters button { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.5rem; border-top: 1px solid var(--line); padding: 1.5rem 0; }
+  .year h3 { font-size: var(--step-2); font-stretch: 80%; color: var(--muted); font-weight: 600; }
+  .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .pub p { margin: 0; }
+  .pub .topic { font-size: var(--step-0); line-height: 1.45; }
+  .pub .cite { font-family: var(--display); font-size: .92rem; color: var(--muted); margin-top: .2rem; }
+  .pub .cite em { font-style: normal; font-weight: 600; color: var(--ink); }
+  .tag { display: inline-block; font-family: var(--display); font-size: .78rem; font-weight: 600; padding: .05rem .5rem; border-radius: 4px; margin-left: .35rem; vertical-align: .08em; }
+  .tag-lead { background: var(--nb); color: #fff; }
+  .tag-pre { background: var(--paper-2); color: var(--muted); }
+  .year[hidden], .pub[hidden] { display: none; }
+  .more { margin-top: 1.5rem; }
+
+  /* Contact */
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+  .contact h2 { margin-bottom: 1.25rem; }
+  address { font-style: normal; line-height: 1.7; }
+  .contact .card { background: var(--ink); color: var(--paper); border-radius: 14px; padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .contact .card h3 { margin-bottom: .75rem; }
+  .contact .card a { color: #CDE6D3; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero .wrap, .section-head, .contact .wrap, .people-grid { grid-template-columns: 1fr; }
+    .ring { max-width: 18rem; }
+    .methods { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .questions { grid-template-columns: 1fr; }
+    .q, .q:nth-child(2n) { padding: 1.5rem 0; border-left: 0; }
+    .year { grid-template-columns: 1fr; gap: .75rem; }
+    .pi { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Contreras Lab, home">
+      <svg viewBox="-10 -10 20 20" aria-hidden="true"><g fill="#2E7A4E"><circle cx="0" cy="-6" r="2.6"/><circle cx="5.2" cy="-3" r="2.6"/><circle cx="5.2" cy="3" r="2.6"/><circle cx="0" cy="6" r="2.6"/><circle cx="-5.2" cy="3" r="2.6"/><circle cx="-5.2" cy="-3" r="2.6"/></g></svg>
+      Contreras Lab
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== Hero ===== -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>How plants turn pathogen detection into immunity</h1>
+        <p class="lede">We study NLR immune receptors, the proteins plants use to recognise pathogens. When activated, they assemble into ring-shaped complexes called resistosomes that set off an immune response.</p>
+        <p class="where">We are a junior research group in the Department of Plant Biochemistry at the Center for Plant Molecular Biology (ZMBP), University of Tübingen, Germany.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#research">Explore our research</a>
+          <a class="btn btn-ghost" href="#publications">Read our papers</a>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <svg class="ring play" id="ring" viewBox="-200 -200 400 400" role="img" aria-labelledby="ring-title">
+          <title id="ring-title">Schematic top view of a helper NLR resistosome: six receptor subunits arranged in a ring, each with a CC, NB and LRR domain, next to a pathogen effector.</title>
+          <circle class="halo" cx="0" cy="0" r="182"/>
+          <g class="sub" style="--i:0"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <g class="sub" style="--i:1"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <g class="sub" style="--i:2"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <g class="sub" style="--i:3"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <g class="sub" style="--i:4"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <g class="sub" style="--i:5"><path class="wedge" d="M -9.6 -19.8 L -72.3 -148.3 A 165 165 0 0 1 72.3 -148.3 L 9.6 -19.8 A 22 22 0 0 0 -9.6 -19.8 Z"/><path class="lrr" d="M -52.4 -129.8 A 140 140 0 0 1 52.4 -129.8"/><circle class="nb" cx="0" cy="-84" r="27"/><circle class="cc" cx="0" cy="-38" r="14"/></g>
+          <circle class="pore" cx="0" cy="0" r="12"/>
+          <g class="effector"><path d="M 150 -150 c 14 -10 34 -4 36 12 c 3 16 -10 22 -22 28 c -12 6 -26 4 -28 -10 c -2 -12 4 -22 14 -30 z"/></g>
+        </svg>
+        <figcaption>
+          <span class="key"><i style="background:var(--cc)"></i>CC domain</span>
+          <span class="key"><i style="background:var(--nb)"></i>NB domain</span>
+          <span class="key"><i style="background:var(--lrr)"></i>LRR domain</span>
+          <span class="key"><i style="background:var(--effector)"></i>Pathogen effector</span>
+          <span class="caption-text">A helper NLR resistosome seen from above (schematic).
+            <button class="replay" type="button" id="replay">Replay assembly</button></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ===== Research ===== -->
+  <section class="band" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-title">What we work on</h2>
+        <p>Plant genomes encode large, fast-evolving families of NLR receptors that recognise pathogen molecules and switch on immunity. We want to know how these receptors are built, how they turn on, and how they came to work together as networks.</p>
+      </div>
+
+      <div class="questions">
+        <article class="q">
+          <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#14302A" stroke-width="2" stroke-linecap="round"><path d="M6 26h10M16 14v24M16 14h12M16 38h12M28 8v12M28 8h16M28 20h16M28 32v12M28 32h16M28 44h16"/><circle cx="46" cy="8" r="2.5" fill="#D39B2A" stroke="none"/><circle cx="46" cy="20" r="2.5" fill="#2E7A4E" stroke="none"/><circle cx="46" cy="32" r="2.5" fill="#3D6FA8" stroke="none"/><circle cx="46" cy="44" r="2.5" fill="#D39B2A" stroke="none"/></svg>
+          <div>
+            <h3>NLR diversity in evolutionary context</h3>
+            <p>How structurally and functionally varied are plant NLRs, and how did that variety arise across plant evolution?</p>
+          </div>
+        </article>
+        <article class="q">
+          <svg viewBox="0 0 52 52" aria-hidden="true"><g transform="translate(26 26)"><circle cx="0" cy="-15" r="5.5" fill="#2E7A4E"/><circle cx="13" cy="-7.5" r="5.5" fill="#2E7A4E"/><circle cx="13" cy="7.5" r="5.5" fill="#2E7A4E"/><circle cx="0" cy="15" r="5.5" fill="#2E7A4E"/><circle cx="-13" cy="7.5" r="5.5" fill="#2E7A4E"/><circle cx="-13" cy="-7.5" r="5.5" fill="#2E7A4E"/><circle cx="0" cy="0" r="3.5" fill="#3D6FA8"/></g></svg>
+          <div>
+            <h3>How NLRs switch on</h3>
+            <p>What happens, step by step, when a resting receptor becomes activated and assembles into a resistosome?</p>
+          </div>
+        </article>
+        <article class="q">
+          <svg viewBox="0 0 52 52" aria-hidden="true" stroke="#14302A" stroke-width="1.8"><path d="M10 12L36 26M10 26L36 26M10 40L36 26M10 40L36 40M36 26L44 14M36 40L44 44" fill="none"/><circle cx="10" cy="12" r="4.5" fill="#3D6FA8" stroke="none"/><circle cx="10" cy="26" r="4.5" fill="#3D6FA8" stroke="none"/><circle cx="10" cy="40" r="4.5" fill="#3D6FA8" stroke="none"/><circle cx="36" cy="26" r="5.5" fill="#2E7A4E" stroke="none"/><circle cx="36" cy="40" r="5.5" fill="#2E7A4E" stroke="none"/><circle cx="44" cy="14" r="3" fill="#F2F4EF"/><circle cx="44" cy="44" r="3" fill="#F2F4EF"/></svg>
+          <div>
+            <h3>Sensor and helper networks</h3>
+            <p>How do sensor NLRs pass the signal to their helper NLRs, and how did these immune receptor networks become so complex?</p>
+          </div>
+        </article>
+        <article class="q">
+          <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#14302A" stroke-width="2" stroke-linecap="round"><path d="M6 26h12M18 16v20M18 16h12M18 36h12"/><path d="M30 36h14" stroke-dasharray="2 4"/><circle cx="34" cy="16" r="3" fill="#14302A" stroke="none"/><circle cx="46" cy="36" r="4" stroke="#B8336A" stroke-dasharray="2 2.5"/></svg>
+          <div>
+            <h3>Uncharted NLR families</h3>
+            <p>Many NLR clades have never had their structures solved. What do these under-explored receptors look like, and how do they work?</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="methods" aria-label="Our approach">
+        <div>
+          <h3><i style="background:var(--nb)"></i>Biochemistry</h3>
+          <p>We reconstitute receptor activation and complex assembly to test how NLRs signal.</p>
+        </div>
+        <div>
+          <h3><i style="background:var(--cc)"></i>Structural biology</h3>
+          <p>We determine the architecture of NLRs and their complexes to see how form drives function.</p>
+        </div>
+        <div>
+          <h3><i style="background:var(--lrr)"></i>Phylogenomics</h3>
+          <p>We trace NLR families across plant genomes to place each mechanism in its evolutionary history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== People ===== -->
+  <section id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="people-title">People</h2>
+        <p>A small team working at the bench, at the microscope and on the computer.</p>
+      </div>
+
+      <div class="pi">
+        <div class="monogram" aria-hidden="true">MC</div>
+        <div>
+          <h3>Dr. Mauricio P. Contreras</h3>
+          <p class="role">Principal Investigator, Junior Group Leader</p>
+          <ul class="links">
+            <li><a href="https://orcid.org/0000-0001-6002-0730">ORCID</a></li>
+            <li><a href="https://scholar.google.com/citations?user=Wcbe7-gAAAAJ&amp;hl=en">Google Scholar</a></li>
+            <li><a href="https://bsky.app/profile/mpcontreras.bsky.social">Bluesky</a></li>
+            <li><a href="https://x.com/mpcontreras4">X</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="people-grid">
+        <div>
+          <h3>Lab members</h3>
+          <ul class="roster">
+            <li>
+              <span class="name">Oscar Infante</span>
+              <!-- TODO: replace "Researcher" with the role and add links, e.g. · <a href="https://orcid.org/...">ORCID</a> · <a href="https://github.com/...">GitHub</a> -->
+              <span class="what">Researcher</span>
+            </li>
+            <li>
+              <span class="name">Richard Gavidia</span>
+              <span class="what">Technician</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guests and visitors</h3>
+          <!-- To add guests, replace the .empty block with:
+          <ul class="roster">
+            <li><span class="name">Name</span><span class="what">Home institution · 2026</span></li>
+          </ul>
+          -->
+          <div class="empty">
+            <p>Researchers who have visited the lab will be listed here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Publications ===== -->
+  <section class="band" id="publications" aria-labelledby="pubs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pubs-title">Publications</h2>
+        <p>Papers and preprints by Mauricio Contreras and colleagues, newest first. The full list is also on <a href="https://scholar.google.com/citations?user=Wcbe7-gAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button type="button" data-filter="all" aria-pressed="true">All papers</button>
+        <button type="button" data-filter="lead" aria-pressed="false">Contreras as first author</button>
+      </div>
+
+      <div id="pub-list">
+        <div class="year">
+          <h3>2025</h3>
+          <ul class="pubs">
+            <li class="pub"><p class="topic">A Phytophthora infestans effector that links a TOL9a protein to a helper NLR <span class="tag tag-pre">Preprint</span></p><p class="cite">Madhuprakash et al. · <em>bioRxiv</em> · <a href="https://doi.org/10.1101/2025.07.06.663370">DOI</a></p></li>
+            <li class="pub"><p class="topic">A pathogen effector that blocks assembly of helper NLR resistosomes <span class="tag tag-pre">Preprint</span></p><p class="cite">Seager et al. · <em>bioRxiv</em> · <a href="https://doi.org/10.1101/2025.07.14.664264">DOI</a></p></li>
+            <li class="pub"><p class="topic">How the helper NLR NRC3 evolved to escape a nematode effector</p><p class="cite">Sugihara et al. · <em>PLoS Genetics</em> · <a href="https://doi.org/10.1371/journal.pgen.1011653">DOI</a></p></li>
+            <li class="pub"><p class="topic">The NLR immune receptor network of lettuce <span class="tag tag-pre">Preprint</span></p><p class="cite">Pai et al. · <em>bioRxiv</em> · <a href="https://doi.org/10.1101/2025.02.25.639832">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2024</h3>
+          <ul class="pubs">
+            <li class="pub"><p class="topic">A helper NLR homodimer that converts into a resistosome</p><p class="cite">Selvaraj et al. · <em>PLoS Biology</em> · <a href="https://doi.org/10.1371/journal.pbio.3002868">DOI</a></p></li>
+            <li class="pub" data-lead><p class="topic">The NB domain of NRC-dependent resistance proteins is enough to activate their helper NLRs <span class="tag tag-lead">First author</span></p><p class="cite">Contreras et al. · <em>New Phytologist</em> · <a href="https://doi.org/10.1111/nph.19818">DOI</a></p></li>
+            <li class="pub"><p class="topic">A helper NLR that forms a hexameric resistosome</p><p class="cite">Madhuprakash et al. · <em>Science Advances</em> · <a href="https://doi.org/10.1126/sciadv.adr2594">DOI</a></p></li>
+            <li class="pub"><p class="topic">Functional conservation of the NRC0 gene cluster</p><p class="cite">Sakai et al. · <em>The Plant Cell</em> · <a href="https://doi.org/10.1093/plcell/koae154">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2023</h3>
+          <ul class="pubs">
+            <li class="pub" data-lead><p class="topic">A review of NLR immune receptors in plants <span class="tag tag-lead">First author</span></p><p class="cite">Contreras, Lüdke, Pai, Toghani &amp; Kamoun · <em>EMBO reports</em> · <a href="https://doi.org/10.15252/embr.202357495">DOI</a></p></li>
+            <li class="pub" data-lead><p class="topic">Resurrecting disease resistance proteins by bioengineering their helper NLR <span class="tag tag-lead">First author</span></p><p class="cite">Contreras et al. · <em>Science Advances</em> · <a href="https://doi.org/10.1126/sciadv.adg3861">DOI</a></p></li>
+            <li class="pub"><p class="topic">Effector-dependent activation of NRC helper NLRs</p><p class="cite">Ahn et al. · <em>The EMBO Journal</em> · <a href="https://doi.org/10.15252/embj.2022111484">DOI</a></p></li>
+            <li class="pub"><p class="topic">Gene interaction networks between rice and the blast fungus</p><p class="cite">Sugihara et al. · <em>PLoS Biology</em> · <a href="https://doi.org/10.1371/journal.pbio.3001945">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2022</h3>
+          <ul class="pubs">
+            <li class="pub" data-lead><p class="topic">Sensor NLRs trigger oligomerization of their NRC helpers <span class="tag tag-lead">First author</span></p><p class="cite">Contreras et al. · <em>The EMBO Journal</em> · <a href="https://doi.org/10.15252/embj.2022111519">DOI</a></p></li>
+            <li class="pub"><p class="topic">NRC3 mediates cell death triggered by the Cf-4 receptor</p><p class="cite">Kourelis et al. · <em>PLoS Genetics</em> · <a href="https://doi.org/10.1371/journal.pgen.1010414">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2021</h3>
+          <ul class="pubs">
+            <li class="pub" data-lead><p class="topic">Host-interactor screens of Phytophthora infestans RXLR effectors <span class="tag tag-lead">Co-first author</span></p><p class="cite">Petre et al. · <em>The Plant Cell</em> · <a href="https://doi.org/10.1093/plcell/koab069">DOI</a></p></li>
+            <li class="pub"><p class="topic">Pathogens suppress redundant nodes of an NLR network</p><p class="cite">Derevnina et al. · <em>PLoS Biology</em> · <a href="https://doi.org/10.1371/journal.pbio.3001136">DOI</a></p></li>
+            <li class="pub"><p class="topic">Two NLRs that independently evolved high-affinity binding to the same effector</p><p class="cite">Białas et al. · <em>eLife</em> · <a href="https://doi.org/10.7554/eLife.66961">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2019</h3>
+          <ul class="pubs">
+            <li class="pub"><p class="topic">A conserved N-terminal motif shared across NLR immune receptors</p><p class="cite">Adachi et al. · <em>eLife</em> · <a href="https://doi.org/10.7554/eLife.49956">DOI</a></p></li>
+          </ul>
+        </div>
+        <div class="year">
+          <h3>2018</h3>
+          <ul class="pubs">
+            <li class="pub"><p class="topic">Host autophagy machinery at the pathogen interface during late blight infection</p><p class="cite">Dagdas et al. · <em>eLife</em> · <a href="https://doi.org/10.7554/eLife.37476">DOI</a></p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Find us</h2>
+        <address>
+          Contreras Lab<br>
+          Department of Plant Biochemistry<br>
+          Center for Plant Molecular Biology (ZMBP)<br>
+          University of Tübingen<br>
+          Auf der Morgenstelle 32<br>
+          72076 Tübingen, Germany
+        </address>
+        <p style="margin-top:1rem"><a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/zentren/zentrum-fuer-molekularbiologie-der-pflanzen/research/research-groups/contreras/">Our page on the ZMBP website</a></p>
+      </div>
+      <div class="card">
+        <h3>Work with us</h3>
+        <p>We welcome enquiries from students, postdocs and visiting researchers interested in plant immunity, NLR biology or structural biology.</p>
+        <!-- TODO: add a confirmed contact email, e.g. <p><a href="mailto:...">...</a></p> -->
+        <p style="margin:0">Get in touch with Mauricio through the <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/zentren/zentrum-fuer-molekularbiologie-der-pflanzen/research/research-groups/contreras/">ZMBP group page</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Contreras Lab · ZMBP · University of Tübingen</span>
+    <span><a href="https://github.com/ContrerasLab">ContrerasLab on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  // Replay the resistosome assembly
+  (function () {
+    var ring = document.getElementById('ring');
+    var btn = document.getElementById('replay');
+    if (!ring || !btn) return;
+    btn.addEventListener('click', function () {
+      ring.classList.remove('play');
+      void ring.getBoundingClientRect();
+      ring.classList.add('play');
+    });
+  })();
+
+  // Publication filter
+  (function () {
+    var buttons = document.querySelectorAll('.filters button');
+    var pubs = document.querySelectorAll('.pub');
+    var years = document.querySelectorAll('.year');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var leadOnly = b.dataset.filter === 'lead';
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        pubs.forEach(function (p) { p.hidden = leadOnly && !p.hasAttribute('data-lead'); });
+        years.forEach(function (y) { y.hidden = !y.querySelector('.pub:not([hidden])'); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
